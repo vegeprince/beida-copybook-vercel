@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6f5438">
+<meta name="description" content="北大親子讀經班佛經手抄本線上製作坊，支援描紅、臨摹、田字格與A4列印。">
+<title>北大親子讀經班｜佛經手抄本製作坊</title>
+<style>
+:root{--ink:#463726;--gold:#9b7545;--paper:#fffdf7;--bg:#f2eee6;--line:#d9cbb5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif TC","PMingLiU","Songti TC",serif}
+header{background:linear-gradient(135deg,#59452f,#8b6c45);color:#fff8e9;text-align:center;padding:26px 16px}
+header .brand{font:600 13px/1.8 system-ui,sans-serif;letter-spacing:3px;opacity:.9}
+header h1{font-size:clamp(24px,5vw,36px);letter-spacing:4px;margin:7px 0}
+header p{margin:0;font-size:14px;opacity:.9}
+main{width:min(1100px,100%);margin:22px auto;padding:0 14px}
+.layout{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:18px;align-items:start}
+.panel,.preview-wrap{background:#fff;border:1px solid #e6ddcf;border-radius:16px;padding:18px;box-shadow:0 5px 20px #4b38200d}
+h2{font-size:18px;margin:0 0 14px;color:#765936}
+label{display:block;font:600 13px system-ui,sans-serif;margin:13px 0 6px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:#fffdf9;color:#443729;font:15px system-ui,sans-serif}
+textarea{min-height:230px;line-height:1.8;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{border:0;border-radius:9px;padding:11px 14px;background:#795b39;color:white;font:600 14px system-ui,sans-serif;cursor:pointer}
+button.secondary{background:#eee6d9;color:#5c472e}
+button:hover{filter:brightness(.96)}
+.hint{font:12px/1.7 system-ui,sans-serif;color:#857765;margin:10px 0 0}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#pages{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:14px}
+.page{width:100%;max-width:794px;aspect-ratio:210/297;background:var(--paper);border:1px solid #e9dfcf;box-shadow:0 4px 16px #3e2e1a12;padding:7%;position:relative;overflow:hidden}
+.page h3{text-align:center;font-size:clamp(15px,2vw,22px);letter-spacing:4px;margin:0 0 8px}
+.page .sub{text-align:center;font:11px system-ui,sans-serif;color:#aa987e;margin-bottom:4%}
+.page .body{white-space:pre-wrap;word-break:break-all;line-height:2.1;font-size:clamp(12px,2vw,19px);font-family:inherit}
+.page .foot{position:absolute;bottom:3%;left:0;right:0;text-align:center;color:#b6a68f;font:10px system-ui,sans-serif}
+.body.trace{color:#c8beb0}.body.normal{color:#3d342a}.body.blank{color:transparent;text-decoration:underline;text-decoration-color:#ded4c5;text-decoration-thickness:1px;text-underline-offset:9px}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
+.cell{aspect-ratio:1;border:1px solid #d8cbb8;display:flex;align-items:center;justify-content:center;color:#c8beb0;font-size:clamp(11px,1.5vw,18px)}
+.qrbox{margin-top:20px;border-top:1px solid #eee5d8;padding-top:14px}
+.qrbox input{font-size:13px}
+#qrcode{margin-top:12px;display:flex;justify-content:center}
+#qrcode img{max-width:180px}
+footer{text-align:center;padding:24px 12px;color:#92816b;font:12px system-ui,sans-serif}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.page{width:100%;max-width:560px}.preview-wrap{padding:12px}}
+@media print{
+ @page{size:A4 portrait;margin:0}
+ body{background:#fff}
+ header,.panel,.preview-head,.hint,footer{display:none!important}
+ main{width:auto;margin:0;padding:0}
+ .layout{display:block}
+ .preview-wrap{border:0;padding:0;box-shadow:none}
+ #pages{display:block;margin:0}
+ .page{width:210mm;height:297mm;max-width:none;aspect-ratio:auto;border:0;box-shadow:none;margin:0;padding:18mm;page-break-after:always;break-after:page}
+ .page:last-child{page-break-after:auto;break-after:auto}
+ .page h3{font-size:22pt}.page .body{font-size:18pt}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">北大親子讀經班</div>
+ <h1>佛經手抄本製作坊</h1>
+ <p>親子共讀・靜心抄經・智慧成長</p>
+</header>
+<main>
+ <div class="layout">
+  <section class="panel">
+   <h2>✦ 手抄本設定</h2>
+   <label for="title">手抄本標題</label>
+   <input id="title" value="般若波羅蜜多心經">
+   <label for="preset">選擇經文範本</label>
+   <select id="preset">
+    <option value="heart">般若波羅蜜多心經</option>
+    <option value="diamond">金剛經（節選）</option>
+    <option value="custom">自訂經文</option>
+   </select>
+   <label for="scripture">經文內容（可自行修改）</label>
+   <textarea id="scripture"></textarea>
+   <div class="row">
+    <div><label for="mode">抄寫模式</label><select id="mode"><option value="trace">描紅（淡色字）</option><option value="normal">臨摹（深色字）</option><option value="blank">空白書寫線</option><option value="grid">田字格</option></select></div>
+    <div><label for="fontSize">字體大小</label><select id="fontSize"><option>16</option><option selected>20</option><option>24</option><option>28</option><option>32</option></select></div>
+   </div>
+   <div class="row">
+    <div><label for="perLine">每行字數</label><select id="perLine"><option>8</option><option selected>10</option><option>12</option><option>14</option></select></div>
+    <div><label for="font">字體</label><select id="font"><option value='"Noto Serif TC","PMingLiU",serif'>明體／宋體</option><option value='"DFKai-SB","BiauKai",serif'>標楷體（裝置支援時）</option><option value='"Microsoft JhengHei",sans-serif'>正黑體</option><option value='"清松手寫體",cursive'>清松手寫體（需安裝字型）</option></select></div>
+   </div>
+   <div class="actions">
+    <button id="make">產生手抄本</button>
+    <button class="secondary" id="print">列印／儲存 PDF</button>
+   </div>
+   <p class="hint">提示：選擇「列印／儲存 PDF」，在列印視窗將目的地選為「另存為 PDF」，紙張選 A4、縮放 100%。</p>
+   <div class="qrbox">
+    <h2>✦ 分享給親子班</h2>
+    <label for="siteurl">網站正式網址（部署後貼上）</label>
+    <input id="siteurl" placeholder="https://你的網站.vercel.app">
+    <div class="actions"><button class="secondary" id="makeqr">產生分享 QR Code</button></div>
+    <div id="qrcode"></div>
+    <p class="hint">QR Code 會連到你輸入的網站網址。可用手機相機掃描測試。</p>
+   </div>
+  </section>
+  <section class="preview-wrap">
+   <div class="preview-head"><h2>✦ A4 手抄本預覽</h2><span class="hint" id="count"></span></div>
+   <div id="pages"></div>
+  </section>
+ </div>
+</main>
+<footer>北大親子讀經班・佛經手抄本製作坊</footer>
+<script>
+const HEART=`觀自在菩薩，行深般若波羅蜜多時，照見五蘊皆空，度一切苦厄。\n\n舍利子，色不異空，空不異色；色即是空，空即是色。受想行識，亦復如是。\n\n舍利子，是諸法空相，不生不滅，不垢不淨，不增不減。\n\n是故空中無色，無受想行識，無眼耳鼻舌身意，無色聲香味觸法。\n\n無眼界，乃至無意識界；無無明，亦無無明盡，乃至無老死，亦無老死盡。\n\n無苦集滅道，無智亦無得。以無所得故，菩提薩埵，依般若波羅蜜多故，心無罣礙。\n\n無罣礙故，無有恐怖，遠離顛倒夢想，究竟涅槃。\n\n三世諸佛，依般若波羅蜜多故，得阿耨多羅三藐三菩提。\n\n故知般若波羅蜜多，是大神咒，是大明咒，是無上咒，是無等等咒，能除一切苦，真實不虛。\n\n故說般若波羅蜜多咒，即說咒曰：揭諦揭諦，波羅揭諦，波羅僧揭諦，菩提薩婆訶。`;
+const DIAMOND=`凡所有相，皆是虛妄。若見諸相非相，即見如來。\n\n應無所住，而生其心。\n\n一切有為法，如夢幻泡影，如露亦如電，應作如是觀。`;
+const $=id=>document.getElementById(id);
+$("scripture").value=HEART;
+$("preset").addEventListener("change",()=>{
+ const p=$("preset").value;
+ if(p==="heart"){$("title").value="般若波羅蜜多心經";$("scripture").value=HEART}
+ if(p==="diamond"){$("title").value="金剛經";$("scripture").value=DIAMOND}
+});
+function build(){
+ const title=$("title").value.trim()||"佛經手抄本";
+ const raw=$("scripture").value.trim();
+ const mode=$("mode").value, size=+$("fontSize").value, perLine=+$("perLine").value;
+ const font=$("font").value, pages=$("pages");pages.replaceChildren();
+ if(!raw){alert("請先輸入經文內容");return}
+ // Preserve paragraph breaks; wrap each paragraph into consistent line lengths.
+ const lines=[];
+ raw.split(/\n+/).forEach(par=>{
+   const chars=Array.from(par.replace(/\s/g,""));
+   for(let i=0;i<chars.length;i+=perLine) lines.push(chars.slice(i,i+perLine).join(""));
+   lines.push("");
+ });
+ const usable=24, chunks=[];
+ for(let i=0;i<lines.length;i+=usable)chunks.push(lines.slice(i,i+usable));
+ chunks.forEach((chunk,idx)=>{
+   const page=document.createElement("article");page.className="page";
+   const h=document.createElement("h3");h.textContent=title;page.append(h);
+   const sub=document.createElement("div");sub.className="sub";sub.textContent="靜心抄經・福慧雙修";page.append(sub);
+   if(mode==="grid"){
+     const grid=document.createElement("div");grid.className="grid";
+     chunk.join("").split("").filter(Boolean).forEach(ch=>{const cell=document.createElement("div");cell.className="cell";cell.textContent=ch;grid.append(cell)});
+     page.append(grid);
+   }else{
+     const body=document.createElement("div");body.className="body "+mode;body.style.fontSize=size+"px";body.style.fontFamily=font;
+     body.textContent=chunk.join("\n");page.append(body);
+   }
+   const foot=document.createElement("div");foot.className="foot";foot.textContent=`北大親子讀經班　・　第 ${idx+1} 頁`;page.append(foot);
+   pages.append(page);
+ });
+ $("count").textContent=`共 ${chunks.length} 頁`;
+}
+$("make").addEventListener("click",build);
+$("print").addEventListener("click",()=>{build();window.print()});
+$("makeqr").addEventListener("click",()=>{
+ const url=$("siteurl").value.trim();
+ if(!/^https:\/\/.+/i.test(url)){alert("請輸入部署完成的 https 網站網址");return}
+ const box=$("qrcode");box.replaceChildren();
+ const img=document.createElement("img");
+ img.alt="網站分享 QR Code";
+ img.src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(url);
+ box.append(img);
+});
+build();
+</script>
+</body>
+</html>
